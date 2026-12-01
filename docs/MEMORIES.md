@@ -6,6 +6,18 @@ Registre aqui toda informação nova e durável em vez de repetir no
 
 ## Registros
 
+### Inclusão de atores existentes no elenco — 2026-11-30
+
+- Nos detalhes do dorama, **Adicionar atores** abre uma lista pesquisável
+  de atores do catálogo por participações decrescentes (desempate por nome).
+  Atores já presentes são excluídos usando a identidade canônica e aliases.
+- `useCatalogActions.addActorToDorama` reutiliza um membro existente,
+  preserva seus identificadores e foto, mas define `order: null` e
+  `protagonist: false`: billing de outro dorama não se aplica à nova aparição.
+  Persiste antes de atualizar o estado; falha de armazenamento permite tentar novamente.
+- No Node 26, executar testes com `NODE_OPTIONS=--no-experimental-webstorage`
+  evita que o localStorage nativo indisponível interfira no jsdom.
+
 ### Elenco ampliado pelo TMDB
 
 - A inclusão de doramas combina os créditos regulares e os

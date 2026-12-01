@@ -35,6 +35,22 @@ export function useCatalogActions() {
     persist();
   };
 
+  const addActorToDorama = (doramaId: string, personId: string): boolean => {
+    const { doramas, actorAliases } = useCatalogStore.getState();
+    const current = doramas.find((d) => d.id === doramaId);
+    if (!current) return false;
+    const map = buildCanonicalIdMap(doramas, actorAliases);
+    const matches = (member: DoramaRecord["cast"][number]) =>
+      canonicalId(member, map, actorAliases) === personId;
+    if (current.cast.some(matches)) return true;
+    const source = doramas.flatMap((d) => d.cast).find(matches);
+    if (!source) return false;
+    return updateDorama({
+      ...current,
+      cast: [...current.cast, { ...source, order: null, protagonist: false }],
+    });
+  };
+
   const clearAll = (): void => {
     useCatalogStore.getState().clearAll();
     persist();
@@ -88,5 +104,5 @@ export function useCatalogActions() {
     return true;
   };
 
-  return { addDorama, updateDorama, removeDorama, clearAll, mergeActorAlias, importDoramas, removeActorFromCatalog };
+  return { addDorama, updateDorama, addActorToDorama, removeDorama, clearAll, mergeActorAlias, importDoramas, removeActorFromCatalog };
 }

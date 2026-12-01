@@ -6,6 +6,7 @@ import { useRehydrate } from "../../hooks/useRehydrate";
 import { getExpandedSeriesCast, imageUrl } from "../../services/tmdb";
 import { applyProtagonistHeuristic, buildCanonicalIdMap, canonicalId, otherDoramasOf, tmdbCastToMembers } from "../../utils/derivations";
 import { thumbUrl } from "../../utils/images";
+import { AddExistingActors } from "./AddExistingActors";
 import type { CastMember, DoramaRecord } from "../../types/models";
 
 /** Tela de detalhe de um dorama: sinopse + elenco com cross-refs de atores. */
@@ -246,6 +247,7 @@ export function DoramaDetailScreen({ doramaId }: { doramaId: string }) {
         <p role="status" className={refreshStatus ? "mb-4 text-sm text-gray-400" : "sr-only"}>
           {refreshStatus}
         </p>
+        <AddExistingActors key={dorama.id} doramaId={dorama.id} />
         <div className="grid gap-3 sm:grid-cols-2">
           {dorama.cast.map((member) => (
             <CastRow

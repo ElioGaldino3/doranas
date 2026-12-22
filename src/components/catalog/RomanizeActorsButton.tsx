@@ -10,7 +10,7 @@ export function RomanizeActorsButton() {
     setBusy(true);
     try {
       const initial = useCatalogStore.getState();
-      const { names, unresolved } = await resolveActorNames(initial.doramas, initial.actorAliases,
+      const { names, unresolved, requests, failed } = await resolveActorNames(initial.doramas, initial.actorAliases,
         (done, total) => setStatus(`Consultando nomes… ${done} de ${total}`));
       // Usa o estado atual para preservar edições feitas durante as consultas.
       const current = useCatalogStore.getState();
@@ -22,8 +22,8 @@ export function RomanizeActorsButton() {
         current.setDoramas(next);
       }
       setStatus(`${names.size} ${names.size === 1 ? "ator atualizado" : "atores atualizados"}.${unresolved
-        ? ` ${unresolved} sem nome romanizado disponível ou com falha na consulta; tente novamente depois.`
-        : names.size === 0 ? " Nenhum nome em coreano para atualizar." : ""}`);
+        ? ` ${unresolved} sem nome romanizado disponível.${failed ? ` ${failed} com falha na consulta; tente novamente depois.` : ""}`
+        : names.size === 0 ? " Nenhum nome em coreano para atualizar." : ""} ${requests} ${requests === 1 ? "consulta ao Wikidata" : "consultas ao Wikidata"}; nenhuma ao TMDB.`);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Falha ao atualizar os nomes.");
     } finally { setBusy(false); }

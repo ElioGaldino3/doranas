@@ -16,6 +16,14 @@ export function imageUrl(path: string | null): string {
   return path ? `${IMG_BASE}${path}` : "";
 }
 
+export async function getPersonNames(personId: string): Promise<string[]> {
+  if (!/^\d+$/.test(personId)) return [];
+  const res = await fetch(fullUrl(`/person/${personId}`, { language: "en-US" }));
+  if (!res.ok) throw new Error("Falha ao consultar o nome no TMDB.");
+  const person: { name: string; also_known_as?: string[] } = await res.json();
+  return [person.name, ...(person.also_known_as ?? [])];
+}
+
 export async function searchSeries(query: string) {
   const res = await fetch(fullUrl("/search/tv", { query }));
   if (!res.ok) throw new Error("Failed to search series");

@@ -7,6 +7,7 @@ import { buildDoramaPdf, loadCjkFont, type ExportDorama } from "../../utils/expo
 import { serializeCatalog, parseBackup, BACKUP_FILENAME } from "../../utils/backup";
 import { sortDoramas, filterDoramas, type DoramaSort } from "../../utils/catalogView";
 import type { DoramaRecord } from "../../types/models";
+import { RomanizeActorsButton } from "./RomanizeActorsButton";
 
 /** Tela "Doramas": grade de cards do catálogo + ações de exportar PDF e limpar. */
 export function DoramasScreen() {
@@ -201,6 +202,7 @@ export function DoramasScreen() {
               </span>
             )}
           </button>
+          <RomanizeActorsButton />
           <button
             onClick={handleClear}
             className="flex items-center gap-2 rounded-xl border border-red-500/15 bg-red-950/20 px-4 py-2.5 text-sm font-medium text-red-400/80 transition-all duration-200 hover:border-red-500/30 hover:bg-red-950/40 hover:text-red-400"

@@ -6,6 +6,19 @@ Registre aqui toda informação nova e durável em vez de repetir no
 
 ## Registros
 
+### Romanização dos nomes dos atores — 2026-12-22
+
+- **Romanizar nomes dos atores**, nas ações da tela Doramas, processa
+  identidades com nomes em Hangul. Reutiliza uma grafia latina do catálogo
+  ou consulta detalhes da pessoa no TMDB (`name` / `also_known_as`), com
+  fallback para label inglês do Wikidata por QID. Não faz busca por nome.
+- `services/actorNames.ts` agrupa por identidade canônica e aliases e
+  atualiza apenas ocorrências em coreano. Ausência de nome latino ou falha
+  de rede preserva o original e é informada no resumo para nova tentativa.
+- O botão mostra progresso e salva no documento v2 antes de atualizar o
+  store. Aplica os nomes ao estado mais recente, preservando edições feitas
+  durante as consultas. Não modifica IDs, fotos, billing nem protagonismo.
+
 ### Inclusão de atores existentes no elenco — 2026-11-30
 
 - Nos detalhes do dorama, **Adicionar atores** abre uma lista pesquisável
